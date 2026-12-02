@@ -1,0 +1,8 @@
+B1 PIT MEASUREMENT — NOT EXECUTED IN THIS WORKING ENVIRONMENT
+
+B1 test source was prepared by strengthening only the starter assertions.
+The environment used to prepare this archive has Java 21 but does not have Maven
+installed (`mvn: command not found`), so a genuine PIT run could not be produced.
+Do not treat this file as a PIT result. Run from the project root:
+
+mvn test-compile org.pitest:pitest-maven:mutationCoverage 2>&1 | tee results/pit-B1.txt
