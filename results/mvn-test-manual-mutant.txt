@@ -1,0 +1,22 @@
+MANUAL MUTANT TEST — NOT EXECUTED IN THIS WORKING ENVIRONMENT
+
+Required source mutation:
+  scholarship(): change `gpa >= 3.8` to `gpa > 3.8`
+
+Attempted command:
+  mvn test
+
+Result:
+  NOT RUN — Maven is not installed in the environment used to prepare this archive
+  (`mvn: command not found`).
+
+Expected failing test based on the checked-in test source:
+  scholarship_checksExactThresholds
+
+Reason:
+  The test asserts scholarship(3.8, 15, false) == 100. With `>` instead of `>=`,
+  the 100% branch is skipped and the method returns 70, so that assertion fails.
+
+This is an explanation from source inspection, not an actual Maven test log.
+Run the command on the student's machine and replace this file with the full output.
+Restore the production source afterward: `git restore src/main`.
